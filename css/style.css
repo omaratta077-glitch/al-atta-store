@@ -1194,3 +1194,81 @@ select option { background: #111; color: white; }
     min-width: 180px;
     cursor: pointer;
 }
+/* توحيد حجم أزرار الكفر */
+.hero-buttons {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+.hero-buttons a,
+.hero-buttons button {
+    width: 200px !important;
+    height: 55px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    border-radius: 14px !important;
+    font-size: 17px !important;
+    font-weight: bold !important;
+}
+
+/* تقريب أيقونات الهيدر */
+.header-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+}
+
+.header-actions > a,
+.header-actions > button {
+    width: 48px !important;
+    height: 48px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+}
+
+/* ضبط رقم السلة */
+#openCart {
+    position: relative !important;
+    overflow: visible !important;
+}
+
+#cartCount {
+    position: absolute !important;
+    top: -7px !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: 21px !important;
+    height: 21px !important;
+    border-radius: 50% !important;
+    background: #ffc338 !important;
+    color: #000 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 12px !important;
+    font-weight: bold !important;
+    z-index: 5 !important;
+}
+
+/* ضبط الأزرار على الموبايل */
+@media (max-width: 600px) {
+    .hero-buttons a,
+    .hero-buttons button {
+        width: 145px !important;
+        height: 48px !important;
+        font-size: 14px !important;
+    }
+
+    .header-actions {
+        gap: 6px !important;
+    }
+}
