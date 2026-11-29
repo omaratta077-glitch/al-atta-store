@@ -1170,3 +1170,27 @@ select option { background: #111; color: white; }
 @media (max-width: 760px) {
     .cart-line img { width: 90px; height: 90px; }
 }
+/* ضبط مستوى أيقونة الحساب */
+.header-actions a[href="login.html"] {
+    transform: translateY(-4px);
+}
+
+/* توحيد مستوى أيقونات الهيدر */
+.header-actions {
+    display: flex;
+    align-items: center;
+}
+
+/* تنسيق سهم قائمة المنتجات */
+#categoryFilter {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23ffc107' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 15px center;
+    background-size: 16px;
+    padding-left: 40px;
+    padding-right: 18px;
+    min-width: 180px;
+    cursor: pointer;
+}
