@@ -175,15 +175,15 @@ header button {
 .header-actions a, .tools a,
 .header-icons a {
     color: var(--gold);
-    font-size: 25px;
+    font-size: 34px;
 }
 
 header button img,
 .header-actions img,
 .header-icons img,
 .tools img {
-    width: 30px;
-    height: 30px;
+    width: 44px;
+    height: 44px;
     object-fit: contain;
 }
 
@@ -217,7 +217,8 @@ header button img,
     position: relative;
     display: flex;
     align-items: center;
-    min-height: 390px;
+    min-height: 0;
+    aspect-ratio: 3 / 1;
     isolation: isolate;
     overflow: hidden;
     background-color: #080808;
@@ -239,7 +240,7 @@ img.hero-image,
 img.hero-photo {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: fill;
     object-position: center;
 }
 
@@ -958,8 +959,8 @@ footer {
     header button img,
     .header-actions img,
     .header-icons img {
-        width: 25px;
-        height: 25px;
+        width: 34px;
+        height: 34px;
     }
 
     header nav, .main-nav {
@@ -978,17 +979,24 @@ footer {
     }
 
     .hero, .hero-banner {
-        min-height: 520px;
+        min-height: 0;
+        aspect-ratio: auto;
+        flex-direction: column;
         align-items: flex-end;
         border-radius: 0 0 25px 25px;
     }
 
     .hero-image, .hero-photo {
-        height: 100%;
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 1;
     }
 
     .hero-image img, .hero-photo img {
-        object-position: 25% center;
+        object-position: center;
+        object-fit: fill;
     }
 
     .hero::before,
