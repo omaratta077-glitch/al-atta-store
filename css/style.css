@@ -1110,4 +1110,97 @@ html {
 
 body {
     overflow-x: hidden;
+}/* تنسيق قائمة التصنيفات */
+select,
+#categoryFilter {
+    background: #111;
+    color: #ffc438;
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    padding: 12px 20px;
+    min-width: 200px;
+    font-size: 16px;
+    outline: none;
+    cursor: pointer;
+}
+
+select option {
+    background: #111;
+    color: #fff;
+}
+
+/* تنسيق عنوان المنتجات */
+#products h2 {
+    color: #ffc438;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+#resultCount {
+    color: #aaa;
+    font-size: 14px;
+    margin: 12px 0;
+}
+
+/* أيقونات القائمة العلوية */
+.header-actions button,
+.header-actions a,
+#showFavorites,
+#openCart {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #ffc438;
+    padding: 8px;
+}
+
+.header-actions img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+/* تنسيق اللوجو */
+.brand,
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: #ffc438;
+}
+
+.brand img,
+.logo img {
+    width: 85px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.brand strong,
+.logo strong {
+    color: #ffc438;
+    font-size: 28px;
+    font-weight: 900;
+}
+
+.brand small,
+.logo small {
+    display: block;
+    color: #fff;
+    font-size: 18px;
+    text-align: center;
+}
+
+/* تأثير مرور الماوس */
+.header-actions a:hover,
+.header-actions button:hover {
+    transform: scale(1.12);
+    transition: .2s;
 }
