@@ -1,442 +1,136 @@
-/* AL-ATTA STORE - Luxury Design Update */
+/* اصلاح الهيدر والازرار */
 
-:root {
-    --gold: #ffc334;
-    --black: #080808;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    background: #080808;
-    color: #fff;
-    font-family: Tahoma, Arial, sans-serif;
-}
-
-/* الهيدر */
-
-.header, .site-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    padding: 12px 5%;
-    min-height: 80px;
-    background: #050505;
-    border-bottom: 1px solid #c99b32;
+header a,
+.site-header a {
+    text-decoration: none !important;
+    color: #ffffff;
 }
 
 .brand {
-    display: flex;
+    display: flex !important;
     align-items: center;
-    gap: 14px;
-    text-decoration: none;
+    gap: 15px;
+}
+
+.brand strong,
+.brand b,
+.brand span:first-child {
+    color: #ffc334;
+}
+
+.brand small {
+    display: block;
+    color: #ffffff;
+    font-size: 20px;
 }
 
 .brand img {
     width: 65px;
     height: 65px;
     object-fit: contain;
-    border-radius: 12px;
 }
 
-header nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 30px;
-}
-
-header nav a {
-    color: white;
-    font-size: 16px;
+.brand-copy {
+    font-size: 27px;
     font-weight: bold;
-    text-decoration: none;
-    transition: .3s;
+    color: #ffc334;
+    text-align: center;
 }
 
-header nav a:hover,
-header nav a.active {
-    color: var(--gold);
+header button {
+    background: transparent !important;
+    border: none !important;
+    color: #ffc334 !important;
+    cursor: pointer;
+    position: relative;
+    padding: 5px;
 }
 
-header input {
-    width: 240px;
-    padding: 12px 18px;
-    background: #101010;
-    border: 1px solid var(--gold);
-    color: white;
-    border-radius: 30px;
-}
-
-.tools, .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.tools img, .header-actions img {
+header button img,
+.header-actions img,
+.tools img {
     width: 30px;
     height: 30px;
     object-fit: contain;
 }
 
-/* الخلفية الرئيسية */
-
-.hero, .hero-banner {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 380px;
-    height: auto;
-    padding: 0;
-    overflow: hidden;
-    background: #080808;
-    border-radius: 0 0 50% 8% / 0 0 12% 4%;
-    border-bottom: 3px solid var(--gold);
-}
-
-.hero-image, .hero-photo {
+#cartCount {
     position: absolute;
-    left: 0;
-    top: 0;
-    width: 62%;
-    height: 100%;
-    overflow: hidden;
+    top: -5px;
+    right: -5px;
+    background: #ffc334;
+    color: #000;
+    border-radius: 50%;
+    min-width: 19px;
+    height: 19px;
+    font-size: 12px;
+    line-height: 19px;
+    text-align: center;
 }
 
-.hero-image img, .hero-photo img,
-img.hero-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
+header nav a {
+    padding: 10px 5px;
+    color: #fff;
 }
 
-.hero-image, .hero-photo {
-    mask-image: linear-gradient(
-        to right,
-        #000 65%,
-        transparent 100%
-    );
+header nav a:hover,
+header nav a.active {
+    color: #ffc334;
+    border-bottom: 3px solid #ffc334;
 }
 
-.hero-text, .hero-content {
-    position: relative;
-    z-index: 2;
-    width: 48%;
-    margin-left: auto;
-    margin-right: 0;
-    padding: 35px 5% 45px 15px;
-    text-align: right;
+/* تحسين الكتابة فوق الخلفية */
+
+.hero-text,
+.hero-content {
+    z-index: 5;
 }
 
-.hero h1, .hero-banner h1 {
-    font-size: clamp(28px, 3vw, 46px);
-    line-height: 1.6;
-    margin: 0 0 15px;
-    font-weight: 800;
+.hero h1,
+.hero-banner h1 {
+    font-size: clamp(30px, 2.8vw, 48px);
+    line-height: 1.5;
+    text-shadow: 0 3px 12px #000;
 }
 
-.hero h1 span, .hero h1 em,
-.hero-banner h1 em {
-    color: var(--gold);
-    font-style: normal;
-}
-
-.hero p, .hero-banner p {
-    color: #ddd;
+.hero p,
+.hero-banner p {
+    color: #fff;
     font-size: 17px;
     line-height: 1.9;
-    margin-bottom: 24px;
+    text-shadow: 0 2px 8px #000;
 }
 
-.hero-buttons {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-}
+/* استعادة ازرار التسوق */
 
-.btn-gold, .btn-primary {
-    display: inline-block;
-    background: linear-gradient(
-        180deg, #ffe08a, #ffbf29, #c98a08
-    );
-    color: #080808;
-    padding: 13px 25px;
-    border-radius: 12px;
-    border: 1px solid #ffca45;
-    font-weight: bold;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-.btn-outline {
-    display: inline-block;
-    padding: 13px 25px;
-    border: 2px solid var(--gold);
-    color: var(--gold);
-    border-radius: 12px;
-    background: transparent;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.btn-gold:hover, .btn-outline:hover {
-    box-shadow: 0 0 20px #ffc33455;
-}
-
-/* التصنيفات */
-
-.categories, .category-grid {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 16px;
-    width: 90%;
-    margin: 25px auto;
-    padding: 0;
-}
-
-.categories > a,
-.categories > div,
-.category-card {
-    min-width: 0;
-    padding: 12px;
-    border: 1px solid #d8a82e;
-    border-radius: 18px;
-    background: linear-gradient(
-        145deg, #1c170d, #080808
-    );
-    text-align: center;
-    color: white;
-    text-decoration: none;
-    overflow: hidden;
-    transition: .3s;
-}
-
-.categories img, .category-card img {
-    width: 100%;
-    height: 140px;
-    object-fit: contain;
-    border-radius: 10px;
-}
-
-.categories > a:hover,
-.categories > div:hover,
-.category-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 0 20px #ffc33440;
-}
-
-/* خدمات المتجر */
-
-.benefits {
-    width: 90%;
-    margin: 20px auto;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    padding: 18px;
-    background: #121212;
-    border: 1px solid #555;
-    border-radius: 18px;
-}
-
-.benefits > div {
-    display: flex;
-    align-items: center;
+.hero-text a,
+.hero-content a {
+    display: inline-flex !important;
     justify-content: center;
-    gap: 14px;
-}
-
-.benefits img {
-    width: 42px;
-    height: 42px;
-    object-fit: contain;
-}
-
-/* عن المتجر */
-
-.about, .about-section {
-    width: 90%;
-    margin: 35px auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: 40px;
-}
-
-.about img, .about-section img {
-    width: 100%;
-    max-height: 340px;
-    object-fit: cover;
-    border: 1px solid var(--gold);
-    border-radius: 22px;
-}
-
-.about h2, .about-section h2 {
-    color: var(--gold);
-    font-size: 32px;
-}
-
-.about p, .about-section p {
-    line-height: 2;
-    color: #ddd;
-}
-
-/* المنتجات */
-
-.catalog {
-    width: 90%;
-    margin: 45px auto;
-}
-
-.products {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 22px;
-}
-
-.product {
-    background: #101010;
-    border: 1px solid #76591e;
-    border-radius: 18px;
-    overflow: hidden;
+    min-height: 50px;
+    padding: 12px 26px;
+    margin: 7px 0 7px 12px;
+    background: linear-gradient(
+        180deg, #ffdc78, #f6b019
+    );
+    color: #080808 !important;
+    border: 2px solid #ffc334;
+    border-radius: 12px;
+    text-decoration: none !important;
+    font-size: 17px;
+    font-weight: bold;
     transition: .3s;
 }
 
-.product img {
-    width: 100%;
-    height: 240px;
-    object-fit: contain;
+.hero-text a:last-child,
+.hero-content a:last-child {
     background: #080808;
+    color: #ffc334 !important;
 }
 
-.product:hover {
-    transform: translateY(-6px);
-    border-color: var(--gold);
-    box-shadow: 0 5px 25px #ffc33425;
-}
-
-.product-info {
-    padding: 18px;
-}
-
-.product h3 {
-    color: white;
-    font-size: 18px;
-}
-
-.price {
-    color: var(--gold);
-    font-weight: bold;
-    font-size: 20px;
-}
-
-.add-btn {
-    background: linear-gradient(
-        #ffd76a, #d99b15
-    );
-    border: none;
-    color: black;
-    padding: 10px 15px;
-    border-radius: 8px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-footer {
-    padding: 25px;
-    text-align: center;
-    border-top: 1px solid #76591e;
-    color: #d4af37;
-}
-
-/* التابلت */
-
-@media (max-width: 1100px) {
-
-    header nav {
-        gap: 15px;
-    }
-
-    header input {
-        width: 160px;
-    }
-
-    .categories, .category-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .products {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-/* الموبايل */
-
-@media (max-width: 760px) {
-
-    .header, .site-header {
-        flex-wrap: wrap;
-        gap: 12px;
-        padding: 12px;
-    }
-
-    header nav {
-        flex-wrap: wrap;
-        gap: 15px;
-    }
-
-    header nav a {
-        font-size: 13px;
-    }
-
-    .hero, .hero-banner {
-        flex-direction: column;
-        border-radius: 0 0 25px 25px;
-    }
-
-    .hero-image, .hero-photo {
-        position: relative;
-        width: 100%;
-        height: 260px;
-        mask-image: none;
-    }
-
-    .hero-text, .hero-content {
-        width: 100%;
-        padding: 25px 15px;
-        text-align: center;
-    }
-
-    .hero-buttons {
-        justify-content: center;
-    }
-
-    .categories, .category-grid,
-    .products, .benefits {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-    }
-
-    .categories img, .category-card img {
-        height: 110px;
-    }
-
-    .product img {
-        height: 170px;
-    }
-
-    .about, .about-section {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .benefits > div {
-        font-size: 12px;
-    }
+.hero-text a:hover,
+.hero-content a:hover {
+    box-shadow: 0 0 18px #ffc33466;
+    transform: translateY(-3px);
 }
