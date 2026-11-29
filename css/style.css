@@ -1269,4 +1269,53 @@ body:has(form) a {
 
 body:has(form) a:hover {
     text-decoration: underline;
+}/* تكبير اللوجو */
+.brand img,
+.logo img {
+    width: 100px !important;
+    height: 85px !important;
+    object-fit: contain;
+}
+
+.brand,
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* ضبط ارتفاع الهيدر */
+.site-header {
+    min-height: 100px;
+    align-items: center;
+}
+
+/* إظهار أيقونة البحث */
+header input[type="search"],
+header input[type="text"],
+header input#searchBox {
+    background-image: url("../images/search.png") !important;
+    background-repeat: no-repeat !important;
+    background-position: left 15px center !important;
+    background-size: 23px 23px !important;
+    padding-left: 48px !important;
+    padding-right: 18px !important;
+    height: 48px;
+    color: #fff;
+    border: 1px solid #ffc438;
+    border-radius: 30px;
+    box-sizing: border-box;
+}
+
+/* ضبط الحجم على الموبايل */
+@media (max-width: 768px) {
+    .brand img,
+    .logo img {
+        width: 75px !important;
+        height: 65px !important;
+    }
+
+    .site-header {
+        min-height: 80px;
+    }
 }
