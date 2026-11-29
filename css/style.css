@@ -1319,3 +1319,39 @@ header input#searchBox {
         min-height: 80px;
     }
 }
+/* تكبير اللوجو وإلغاء قيود الحجم القديمة */
+header img[src*="logo"],
+.brand img,
+.logo img {
+    height: 110px !important;
+    width: 125px !important;
+    max-height: none !important;
+    max-width: none !important;
+    object-fit: contain !important;
+    display: block !important;
+    flex-shrink: 0 !important;
+}
+
+/* ضبط ارتفاع الهيدر */
+header.site-header,
+.site-header {
+    height: auto !important;
+    min-height: 120px !important;
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    align-items: center !important;
+}
+
+/* تنسيق اللوجو على الموبايل */
+@media (max-width: 768px) {
+    header img[src*="logo"],
+    .brand img,
+    .logo img {
+        height: 75px !important;
+        width: 85px !important;
+    }
+
+    .site-header {
+        min-height: 85px !important;
+    }
+}
