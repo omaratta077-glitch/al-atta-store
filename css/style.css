@@ -997,3 +997,117 @@ footer {
         display: none;
     }
 }
+/* إصلاح سلة التسوق */
+#cartDrawer {
+    position: fixed !important;
+    top: 0;
+    right: 0;
+    width: min(420px, 100vw);
+    height: 100dvh;
+    background: #111;
+    color: #fff;
+    border-left: 1px solid #d4af37;
+    z-index: 9999;
+    transform: translateX(100%);
+    transition: transform .3s ease;
+    visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+#cartDrawer.open {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+#cartItems {
+    flex: 1;
+    overflow-y: auto;
+}
+
+#overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.75);
+    z-index: 9998;
+    display: none;
+}
+
+#overlay.show {
+    display: block;
+}
+
+#closeCart {
+    background: transparent;
+    color: #ffc438;
+    border: 1px solid #d4af37;
+    border-radius: 8px;
+    padding: 5px 15px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* إصلاح التصنيفات */
+.categories button,
+.categories a,
+.category-card {
+    background: linear-gradient(145deg,#19150d,#080808);
+    border: 1px solid #d4af37;
+    border-radius: 18px;
+    color: white;
+    padding: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: .3s;
+    overflow: hidden;
+}
+
+.categories img,
+.category-card img {
+    width: 100%;
+    height: 130px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.categories button:hover,
+.category-card:hover {
+    border-color: #ffc438;
+    box-shadow: 0 0 15px #d4af3740;
+    transform: translateY(-4px);
+}
+
+/* إصلاح المفضلة */
+.icon-btn,
+.fav-btn,
+.favorite-btn,
+#showFavorites {
+    background: transparent;
+    color: #ffc438;
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.icon-btn.active,
+.fav-btn.active,
+.favorite-btn.active {
+    background: #ffc438;
+    color: #000;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+}
