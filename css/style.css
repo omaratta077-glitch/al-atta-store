@@ -1203,4 +1203,70 @@ select option {
 .header-actions button:hover {
     transform: scale(1.12);
     transition: .2s;
+}/* تنسيق تسجيل الدخول وإنشاء الحساب */
+
+body:has(form) form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+form label {
+    color: #fff;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+form input {
+    width: 100%;
+    height: 52px;
+    background: #090909;
+    color: #fff;
+    border: 1px solid #806322;
+    border-radius: 12px;
+    padding: 12px 16px;
+    box-sizing: border-box;
+    font-size: 16px;
+    outline: none;
+    transition: .3s;
+}
+
+form input:focus {
+    border-color: #ffc438;
+    box-shadow: 0 0 12px #ffc43830;
+}
+
+form button,
+form input[type="submit"] {
+    width: 100%;
+    min-height: 50px;
+    background: linear-gradient(
+        180deg, #ffe18a, #ffc438, #c58a16
+    );
+    color: #000;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+form button:hover {
+    filter: brightness(1.15);
+}
+
+body:has(form) h1 {
+    color: #ffc438;
+    text-align: center;
+    font-size: 32px;
+}
+
+body:has(form) a {
+    color: #ffc438;
+    text-decoration: none;
+}
+
+body:has(form) a:hover {
+    text-decoration: underline;
 }
