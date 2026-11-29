@@ -1355,3 +1355,81 @@ header.site-header,
         min-height: 85px !important;
     }
 }
+/* تكبير صور التصنيفات */
+.category-card {
+    padding: 0 !important;
+    overflow: hidden !important;
+    border-radius: 18px !important;
+}
+
+.category-card img {
+    display: block !important;
+    width: 100% !important;
+    height: 170px !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    margin: 0 !important;
+    border-radius: 17px 17px 0 0 !important;
+}
+
+/* أسماء التصنيفات */
+.category-card strong,
+.category-card span {
+    display: block;
+    padding: 12px;
+    color: #ffc338;
+    font-size: 17px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* صور المنتجات */
+.product {
+    overflow: hidden !important;
+}
+
+.product > img {
+    width: 100% !important;
+    height: 280px !important;
+    object-fit: cover !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* صور سلة التسوق */
+.cart-line img {
+    width: 110px !important;
+    height: 110px !important;
+    object-fit: cover !important;
+    border-radius: 12px !important;
+    flex-shrink: 0 !important;
+}
+
+/* حركة الصور عند مرور الماوس */
+.category-card img,
+.product > img {
+    transition: transform 0.4s ease;
+}
+
+.category-card:hover img,
+.product:hover > img {
+    transform: scale(1.04);
+}
+
+/* ضبط الصور للموبايل */
+@media (max-width: 768px) {
+    .category-card img {
+        height: 130px !important;
+    }
+
+    .product > img {
+        height: 200px !important;
+    }
+
+    .cart-line img {
+        width: 90px !important;
+        height: 90px !important;
+    }
+}
