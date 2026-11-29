@@ -1272,3 +1272,97 @@ select option { background: #111; color: white; }
         gap: 6px !important;
     }
 }
+/* تثبيت الهيدر */
+.site-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000;
+    background: #080808;
+}
+
+html {
+    scroll-padding-top: 120px;
+}
+
+/* قائمة الحساب ونتائج البحث */
+.account-menu,
+.search-results {
+    position: absolute;
+    top: calc(100% + 10px);
+    background: #121212;
+    border: 1px solid #d4a32b;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px #0009;
+    z-index: 1100;
+    overflow: hidden;
+}
+
+.account-menu {
+    width: 220px;
+    right: 0;
+}
+
+.account-menu a {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 15px !important;
+    color: #ffc338 !important;
+    text-decoration: none;
+    text-align: center;
+}
+
+.account-menu a:hover,
+.search-result:hover {
+    background: #292113;
+}
+
+.search-results {
+    right: 0;
+    width: min(340px, 85vw);
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.search-result {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-bottom: 1px solid #333;
+    color: white;
+    cursor: pointer;
+}
+
+.search-result img {
+    width: 60px !important;
+    height: 60px !important;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.search-result strong {
+    display: block;
+    color: #ffc338;
+    margin-top: 6px;
+}
+
+.account-menu[hidden],
+.search-results[hidden] {
+    display: none !important;
+}
+
+.search-empty {
+    padding: 20px;
+    color: #ffc338;
+    text-align: center;
+}
+
+/* السلة تظل فوق الهيدر */
+#cartDrawer {
+    z-index: 2002 !important;
+}
+
+#overlay {
+    z-index: 2001 !important;
+}
