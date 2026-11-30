@@ -1,3 +1,4 @@
+
 :root {
     --gold: #ffc334;
     --light-gold: #ffe18a;
@@ -7,14 +8,17 @@
     --white: #ffffff;
     --muted: #aaaaaa;
 }
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
+
 html {
     scroll-behavior: smooth;
 }
+
 body {
     direction: rtl;
     background: var(--black);
@@ -23,26 +27,27 @@ body {
     line-height: 1.7;
     overflow-x: hidden;
 }
+
 a {
     color: inherit;
     text-decoration: none;
 }
 
-/* المنتجات والتصنيفات والفلاتر */
 button, input, select {
     font: inherit;
 }
 
-/* الإعدادات العامة */
 button {
     cursor: pointer;
 }
+
 img {
     max-width: 100%;
     vertical-align: middle;
 }
 
-/* الهيدر والشعار والأيقونات */
+/* ================= HEADER ================= */
+
 header, .header, .site-header {
     display: flex;
     align-items: center;
@@ -53,6 +58,7 @@ header, .header, .site-header {
     background: #050505;
     border-bottom: 1px solid var(--gold);
 }
+
 .brand, .logo {
     display: flex;
     align-items: center;
@@ -60,6 +66,7 @@ header, .header, .site-header {
     color: var(--gold);
     flex-shrink: 0;
 }
+
 .brand img, .logo img {
     width: 100px;
     height: 100px;
@@ -69,6 +76,7 @@ header, .header, .site-header {
     flex-shrink: 0;
     max-height: none;
 }
+
 .brand-copy, .brand-text, .logo-text {
     display: flex;
     flex-direction: column;
@@ -78,15 +86,10 @@ header, .header, .site-header {
     font-weight: bold;
     color: var(--gold);
 }
+
 .brand strong, .logo strong {
     color: var(--gold);
     font-size: 27px;
 }
+
 .brand small, .logo small {
-    display: block;
-    color: white;
-    font-size: 19px;
-}
-.brand em {
-    color: var(--gold);
-    font-style: normal;
