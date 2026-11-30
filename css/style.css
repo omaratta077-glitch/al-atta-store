@@ -1454,3 +1454,12 @@ body > header.header { position: sticky; top: 0; z-index: 1000; }
  #productsRow .actions > .favorite { font-size:23px; }
  html { scroll-padding-top:135px; }
 }
+
+/* Full catalog search mode */
+body.search-mode > :is(.hero,.categories,.benefits,.about),
+body.search-mode > header nav,
+body.search-mode #categoryFilter { display:none !important; }
+body.search-mode .catalog { margin-top:12px; }
+body.search-mode .catalog > h2 { font-size:20px; }
+body.search-mode #resultCount { margin-bottom:10px; }
+@media(max-width:760px){body.search-mode .catalog > h2 {font-size:16px;} body.search-mode .catalog {margin-top:8px;} }
