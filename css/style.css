@@ -1463,3 +1463,13 @@ body.search-mode .catalog { margin-top:12px; }
 body.search-mode .catalog > h2 { font-size:20px; }
 body.search-mode #resultCount { margin-bottom:10px; }
 @media(max-width:760px){body.search-mode .catalog > h2 {font-size:16px;} body.search-mode .catalog {margin-top:8px;} }
+
+/* Optical alignment for original gold PNG icons */
+.header .tools { display:flex; align-items:center; gap:8px; }
+.header .tools > :is(a,button) { position:relative; display:grid; place-items:center; width:46px; height:46px; padding:0; }
+.header .tools > :is(a,button) > img { display:block; width:36px; height:36px; object-fit:contain; transform-origin:center; }
+.header .tools > a > img { transform:scale(.88) translateY(2px); }
+.header #showFavorites > img { transform:scale(1.15); }
+.header #openCart > img { transform:scale(1.25) translateY(-1px); }
+.header #cartCount { top:0 !important; left:50% !important; right:auto !important; transform:translateX(-50%); }
+@media(max-width:760px){ .header .tools {gap:5px;} .header .tools > :is(a,button){width:40px;height:44px;} .header .tools > :is(a,button) > img {width:32px;height:32px;} }
