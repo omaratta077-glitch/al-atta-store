@@ -1,4 +1,7 @@
+/* متجر العطا — تنسيق الواجهة */
+/* ترتيب القواعد محفوظ لتقليل تغييرات التصميم. */
 
+/* متغيرات الألوان */
 :root {
     --gold: #ffc334;
     --light-gold: #ffe18a;
@@ -9,6 +12,7 @@
     --muted: #aaaaaa;
 }
 
+/* إعادة ضبط العناصر */
 * {
     margin: 0;
     padding: 0;
@@ -46,8 +50,7 @@ img {
     vertical-align: middle;
 }
 
-/* ================= HEADER ================= */
-
+/* الهيدر */
 header, .header, .site-header {
     display: flex;
     align-items: center;
@@ -93,3 +96,1826 @@ header, .header, .site-header {
 }
 
 .brand small, .logo small {
+    display: block;
+    color: white;
+    font-size: 19px;
+}
+
+.brand em {
+    color: var(--gold);
+    font-style: normal;
+}
+
+.brand-symbol {
+    color: var(--gold);
+    font-size: 32px;
+}
+
+header nav, .main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+header nav a {
+    position: relative;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 10px 3px;
+    white-space: nowrap;
+    transition: .3s;
+}
+
+header nav a:hover,
+header nav a.active {
+    color: var(--gold);
+}
+
+header nav a.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    border-radius: 10px;
+    background: var(--gold);
+}
+
+header input {
+    width: 240px;
+    padding: 11px 18px 11px 48px;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    background: #101010 url("../images/search.png") no-repeat left 15px center / 23px 23px;
+    color: white;
+    outline: none;
+    height: 48px;
+}
+
+header input:focus {
+    box-shadow: 0 0 12px #ffc33444;
+}
+
+header button {
+    border: none;
+    background: transparent;
+    color: var(--gold);
+    position: relative;
+    padding: 5px;
+}
+
+.header-actions, .tools, .icons,
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.header-actions a, .tools a,
+.header-icons a {
+    color: var(--gold);
+    font-size: 34px;
+}
+
+header button img,
+.header-actions img,
+.header-icons img,
+.tools img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+}
+
+.cart-icon {
+    position: relative;
+    font-size: 25px;
+}
+
+#cartCount {
+    position: absolute;
+    top: -5px;
+    right: -7px;
+    min-width: 21px;
+    height: 21px;
+    line-height: 21px;
+    background: var(--gold);
+    color: black;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.mobile-menu {
+    display: none;
+}
+
+/* الكفر الرئيسي */
+.hero, .hero-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 0;
+    aspect-ratio: 3 / 1;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: #080808;
+    border-bottom: 3px solid var(--gold);
+    border-radius: 0 0 50% 3% / 0 0 7% 3%;
+}
+
+.hero-image, .hero-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+}
+
+.hero-image img,
+.hero-photo img,
+img.hero-image,
+img.hero-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    object-position: center;
+}
+
+.hero::before,
+.hero-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        to left,
+        rgba(0,0,0,.98) 0%,
+        rgba(0,0,0,.88) 24%,
+        rgba(0,0,0,.50) 43%,
+        transparent 70%
+    );
+    pointer-events: none;
+}
+
+.hero-text, .hero-content {
+    position: relative;
+    z-index: 3;
+    width: 48%;
+    margin-left: auto;
+    margin-right: 0;
+    padding: 35px 5% 45px 20px;
+    text-align: right;
+}
+
+.hero-kicker, .eyebrow {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.hero h1, .hero-banner h1 {
+    color: white;
+    font-size: clamp(28px, 2.6vw, 46px);
+    font-weight: 900;
+    line-height: 1.5;
+    margin-bottom: 18px;
+    text-shadow: 0 3px 12px black;
+}
+
+.hero h1 span, .hero h1 em,
+.hero-banner h1 span,
+.hero-banner h1 em {
+    color: var(--gold);
+    font-style: normal;
+}
+
+.hero p, .hero-banner p {
+    color: #eeeeee;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+    text-shadow: 0 2px 8px black;
+}
+
+.hero-buttons, .hero-btns,
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* الأزرار الرئيسية */
+.btn-gold, .btn-primary,
+.hero-text a:first-of-type,
+.hero-content a:first-of-type {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 11px 28px;
+    background: linear-gradient(
+        180deg, #ffe18a, #ffbf29, #d99a12
+    );
+    color: black;
+    border: 2px solid var(--gold);
+    border-radius: 13px;
+    font-size: 17px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.btn-outline, .btn-secondary,
+.hero-text a:nth-of-type(2),
+.hero-content a:nth-of-type(2) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 11px 25px;
+    background: #080808;
+    color: var(--gold);
+    border: 2px solid var(--gold);
+    border-radius: 13px;
+    font-size: 17px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.btn-gold:hover, .btn-primary:hover,
+.btn-outline:hover, .btn-secondary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px #ffc33455;
+}
+
+.gold-swoosh {
+    pointer-events: none;
+}
+
+/* أقسام المنتجات */
+.categories, .category-grid {
+    width: 90%;
+    max-width: 1600px;
+    margin: 24px auto;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.category-card,
+.categories > a,
+.categories > button,
+.categories > div {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 0;
+    gap: 0;
+    background: radial-gradient(
+        ellipse at bottom,
+        #35240c, #101010 70%
+    );
+    border: 1px solid var(--gold);
+    border-radius: 18px;
+    color: white;
+    overflow: hidden;
+    text-align: center;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.category-card img,
+.categories img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 17px 17px 0 0;
+    display: block;
+    transition: transform .4s ease;
+}
+
+.category-card strong,
+.category-card h3,
+.category-card span {
+    font-size: 17px;
+    color: var(--gold);
+    padding: 12px;
+    display: block;
+    font-weight: bold;
+}
+
+.category-card i {
+    color: var(--gold);
+    font-size: 30px;
+}
+
+.category-card:hover,
+.categories > a:hover,
+.categories > button:hover,
+.categories > div:hover {
+    transform: translateY(-5px);
+    border-color: var(--light-gold);
+    box-shadow: 0 0 20px #ffc33444;
+}
+
+/* مميزات المتجر */
+.benefits {
+    width: 90%;
+    max-width: 1600px;
+    margin: 20px auto;
+    padding: 17px 10px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: linear-gradient(
+        145deg, #181818, #0c0c0c
+    );
+    border: 1px solid #555555;
+    border-radius: 18px;
+}
+
+.benefit, .benefits > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 5px 12px;
+}
+
+.benefits > div:not(:last-child) {
+    border-left: 1px solid #444444;
+}
+
+.benefits img {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+}
+
+.benefit i {
+    font-size: 32px;
+    color: var(--gold);
+}
+
+.benefit b {
+    display: block;
+    font-size: 17px;
+}
+
+.benefit small {
+    display: block;
+    color: #bbbbbb;
+    font-size: 13px;
+}
+
+/* من نحن */
+.about, .about-section {
+    width: 90%;
+    max-width: 1600px;
+    margin: 35px auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    position: relative;
+}
+
+.about img, .about-section img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border: 1px solid var(--gold);
+    border-radius: 22px;
+}
+
+.about h2, .about-section h2 {
+    color: var(--gold);
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.about p, .about-section p {
+    color: #dddddd;
+    font-size: 17px;
+    line-height: 2;
+    margin-bottom: 22px;
+}
+
+.about-watermark {
+    display: none;
+}
+
+/* كتالوج المنتجات */
+.catalog, .products-section {
+    width: 90%;
+    max-width: 1600px;
+    margin: 45px auto;
+}
+
+.section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-head h2 {
+    font-size: 30px;
+    color: var(--gold);
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.filters input, .filters select {
+    background: #151515;
+    color: white;
+    border: 1px solid #8c6925;
+    padding: 12px 18px;
+    border-radius: 10px;
+    outline: none;
+}
+
+.filters input {
+    width: 100%;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 10px;
+    color: var(--gold);
+}
+
+.products, .products-grid,
+#productsRow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.product, .product-card {
+    min-width: 0;
+    background: linear-gradient(
+        145deg, #181818, #0b0b0b
+    );
+    border: 1px solid #76591e;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.product img, .product-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    background: #080808;
+    display: block;
+    transition: transform .4s ease;
+}
+
+.product:hover, .product-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    box-shadow: 0 0 22px #ffc33433;
+}
+
+.product-info {
+    padding: 18px;
+}
+
+.product h3, .product-card h3 {
+    font-size: 18px;
+    color: white;
+    margin-bottom: 8px;
+}
+
+.category {
+    font-size: 13px;
+    color: #aaaaaa;
+}
+
+.product-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.price {
+    color: var(--gold);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.add-btn {
+    border: none;
+    border-radius: 9px;
+    padding: 10px 15px;
+    background: linear-gradient(
+        #ffdc78, #d99b15
+    );
+    color: black;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.icon-btn, .fav-btn, .favorite-btn, .product button:not(.add-btn), .product-card button:not(.add-btn) {
+    background: transparent;
+    border: 1px solid #8c6925;
+    color: var(--gold);
+    padding: 10px;
+    border-radius: 9px;
+}
+
+.icon-btn.active, .fav-btn.active, .favorite-btn.active, .product button:not(.add-btn).active, .product-card button:not(.add-btn).active {
+    background: var(--gold);
+    color: black;
+}
+
+.empty {
+    padding: 30px;
+    text-align: center;
+    color: #aaaaaa;
+    grid-column: 1 / -1;
+}
+
+/* السلة والطبقة الخلفية */
+.overlay, #overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.7);
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.overlay.show, #overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.drawer, #cartDrawer {
+    position: fixed;
+    top: 0;
+    left: auto;
+    width: min(420px, 100%);
+    height: 100dvh;
+    background: #111111;
+    border-right: 0;
+    z-index: 10000;
+    transform: translateX(100%);
+    transition: .3s;
+    display: flex;
+    flex-direction: column;
+    right: 0;
+    border-left: 1px solid var(--gold);
+    visibility: hidden;
+    overflow: hidden;
+}
+
+.drawer.open, #cartDrawer.open {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.drawer-head, #cartDrawer > :is(header, .cart-head, .cart-header) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #76591e;
+    color: var(--gold);
+    flex-shrink: 0;
+    flex-direction: row;
+    gap: 12px;
+    min-height: 0;
+    width: 100%;
+}
+
+.drawer-head button, #closeCart {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 30px;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 8px;
+    padding: 0;
+    line-height: 1;
+}
+
+#cartItems {
+    flex: 0 1 auto;
+    overflow-y: auto;
+    padding: 18px;
+    min-height: 0;
+}
+
+.cart-line {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #333333;
+}
+
+.cart-line img {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.qty {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.qty button {
+    background: #252525;
+    border: 1px solid #76591e;
+    color: var(--gold);
+    border-radius: 6px;
+    width: 30px;
+    height: 30px;
+}
+
+.drawer-foot, #cartDrawer > :is(footer, .cart-footer, .cart-foot) {
+    padding: 20px;
+    border-top: 1px solid #76591e;
+    flex-shrink: 0;
+    background: #111;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    color: var(--gold);
+    font-size: 20px;
+    margin-bottom: 0;
+}
+
+/* الحساب وتسجيل الدخول */
+.auth-card, .login-card, .register-card {
+    width: min(450px, 92%);
+    margin: 60px auto;
+    padding: 30px;
+    border: 1px solid var(--gold);
+    background: #121212;
+    border-radius: 20px;
+}
+
+.auth-card input, .login-card input,
+.register-card input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    background: #080808;
+    color: white;
+    border: 1px solid #76591e;
+    border-radius: 8px;
+}
+
+body:has(form) form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+form label {
+    color: #fff;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+form input {
+    width: 100%;
+    height: 52px;
+    background: #090909;
+    color: #fff;
+    border: 1px solid #806322;
+    border-radius: 12px;
+    padding: 12px 16px;
+    box-sizing: border-box;
+    font-size: 16px;
+    outline: none;
+    transition: .3s;
+}
+
+form input:focus {
+    border-color: #ffc438;
+    box-shadow: 0 0 12px #ffc43830;
+}
+
+form button,
+form input[type="submit"] {
+    width: 100%;
+    min-height: 50px;
+    background: linear-gradient(
+        180deg, #ffe18a, #ffc438, #c58a16
+    );
+    color: #000;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+form button:hover {
+    filter: brightness(1.15);
+}
+
+body:has(form) h1 {
+    color: #ffc438;
+    text-align: center;
+    font-size: 32px;
+}
+
+body:has(form) a {
+    color: #ffc438;
+    text-decoration: none;
+}
+
+body:has(form) a:hover {
+    text-decoration: underline;
+}
+
+/* تذييل الصفحة */
+footer {
+    background: #050505;
+    color: var(--gold);
+    text-align: center;
+    padding: 25px 15px;
+    border-top: 1px solid #76591e;
+    margin-top: 40px;
+}
+
+/* تنسيقات الشاشات المتجاوبة */
+@media (max-width: 1100px) {
+    /* الهيدر */
+    header, .header, .site-header {
+        padding: 10px 3%;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    header nav {
+        gap: 15px;
+    }
+
+    header input {
+        width: 170px;
+    }
+
+    /* أقسام المنتجات */
+    .categories, .category-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .products, .products-grid,
+    #productsRow {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .hero-text, .hero-content {
+        width: 55%;
+    }
+}
+
+/* تنسيقات الشاشات المتجاوبة */
+@media (max-width: 760px) {
+    /* الهيدر */
+    header, .header, .site-header {
+        padding: 12px;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .brand img, .logo img {
+        width: 100px;
+        height: 80px;
+    }
+
+    .brand strong, .logo strong,
+    .brand-copy, .logo-text {
+        font-size: 20px;
+    }
+
+    .brand small, .logo small {
+        font-size: 14px;
+    }
+
+    .header-actions, .tools,
+    .header-icons {
+        gap: 12px;
+    }
+
+    header button img,
+    .header-actions img,
+    .header-icons img {
+        width: 34px;
+        height: 34px;
+    }
+
+    header nav, .main-nav {
+        width: 100%;
+        order: 5;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    header nav a {
+        font-size: 13px;
+    }
+
+    header input {
+        width: 100%;
+    }
+
+    /* الكفر الرئيسي */
+    .hero, .hero-banner {
+        min-height: 0;
+        aspect-ratio: auto;
+        flex-direction: column;
+        align-items: flex-end;
+        border-radius: 0 0 25px 25px;
+    }
+
+    .hero-image, .hero-photo {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 1;
+    }
+
+    .hero-image img, .hero-photo img {
+        object-position: center;
+        object-fit: fill;
+    }
+
+    .hero::before,
+    .hero-banner::before {
+        background: linear-gradient(
+            to top,
+            #080808 8%,
+            rgba(0,0,0,.85) 30%,
+            transparent 90%
+        );
+    }
+
+    .hero-text, .hero-content {
+        width: 100%;
+        padding: 30px 15px;
+        text-align: center;
+    }
+
+    .hero h1, .hero-banner h1 {
+        font-size: 29px;
+    }
+
+    .hero p, .hero-banner p {
+        font-size: 14px;
+    }
+
+    .hero-buttons, .hero-btns,
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .btn-gold, .btn-outline,
+    .btn-primary, .btn-secondary {
+        font-size: 14px;
+        padding: 10px 16px;
+    }
+
+    /* أقسام المنتجات */
+    .categories, .category-grid,
+    .products, .products-grid,
+    #productsRow, .benefits {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        width: 94%;
+    }
+
+    .category-card img,
+    .categories img {
+        height: 130px;
+    }
+
+    .category-card strong {
+        font-size: 14px;
+    }
+
+    .benefits > div:not(:last-child), .benefits > div:last-child {
+        border: none;
+        font-size: 12px;
+    }
+
+    .benefits img {
+        width: 30px;
+        height: 30px;
+    }
+
+    /* من نحن */
+    .about, .about-section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .about img, .about-section img {
+        height: 220px;
+    }
+
+    .about h2, .about-section h2 {
+        font-size: 24px;
+    }
+
+    /* كتالوج المنتجات */
+    .catalog {
+        width: 96%;
+    }
+
+    #productsRow {
+        width: 100%;
+    }
+
+    .product img, .product-card img {
+        height: 200px;
+    }
+
+    .product-info {
+        padding: 12px;
+    }
+
+    .product h3 {
+        font-size: 15px;
+    }
+
+    .price {
+        font-size: 17px;
+    }
+
+    .add-btn {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .desktop-only {
+        display: none;
+    }
+}
+
+.header-actions button, #showFavorites, #openCart {
+    background: transparent;
+    border: 0;
+    color: var(--gold);
+    padding: 8px;
+}
+
+.header-actions a:hover, .header-actions button:hover {
+    transform: scale(1.12);
+}
+
+select, #categoryFilter {
+    background: #111;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 12px 20px;
+    max-width: 100%;
+    cursor: pointer;
+}
+
+select option {
+    background: #111;
+    color: white;
+}
+
+#products h2 {
+    color: var(--gold);
+}
+
+#resultCount {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.category-card:hover img, .categories > button:hover img,
+.product:hover img, .product-card:hover img {
+    transform: scale(1.04);
+}
+
+.drawer-head h3 {
+    font-size: 23px;
+}
+
+#cartDrawer {
+    padding-top: 76px;
+}
+
+#cartDrawer #closeCart {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    right: auto;
+    bottom: auto;
+    margin: 0;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #ffe18a, #c88a13);
+    color: #171007;
+    border: 1px solid #ffcf54;
+    border-radius: 10px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+#cartDrawer > h3, #cartDrawer > h2 {
+    padding: 0 20px 12px;
+}
+
+#cartDrawer > :is(.total, #totalPrice) {
+    padding: 18px 20px;
+}
+
+#cartDrawer :is(.drawer-foot, .cart-footer, .cart-foot, .total) {
+    margin-top: 0;
+}
+
+.product :is(.icon-btn, .fav-btn, .favorite-btn),
+.product-card :is(.icon-btn, .fav-btn, .favorite-btn),
+.product button:not(.add-btn), .product-card button:not(.add-btn) {
+    min-width: 54px;
+    min-height: 44px;
+    font-size: 23px;
+    line-height: 1;
+    display: inline-grid;
+    place-items: center;
+}
+
+.cart-line > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.drawer-foot > .muted, #cartDrawer > .muted, #cartDrawer .cart-footer > .muted {
+    display: none;
+}
+
+/* تنسيقات الشاشات المتجاوبة */
+@media (max-width: 760px) {
+    .cart-line img {
+        width: 90px;
+        height: 90px;
+    }
+}
+
+.header-actions a[href="login.html"] {
+    transform: translateY(-4px);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+}
+
+#categoryFilter {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23ffc107' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 15px center;
+    background-size: 16px;
+    padding-left: 40px;
+    padding-right: 18px;
+    min-width: 180px;
+    cursor: pointer;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hero-buttons a,
+.hero-buttons button {
+    width: 200px;
+    height: 55px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    box-sizing: border-box;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-actions > a,
+.header-actions > button {
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+#openCart {
+    position: relative;
+    overflow: visible;
+}
+
+#cartCount {
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: #ffc338;
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    z-index: 5;
+}
+
+/* تنسيقات الشاشات المتجاوبة */
+@media (max-width: 600px) {
+    .hero-buttons a,
+    .hero-buttons button {
+        width: 145px;
+        height: 48px;
+        font-size: 14px;
+    }
+
+    .header-actions {
+        gap: 6px;
+    }
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #080808;
+}
+
+html {
+    scroll-padding-top: 120px;
+}
+
+/* قائمة الحساب ونتائج البحث */
+.account-menu,
+.search-results {
+    position: absolute;
+    top: calc(100% + 10px);
+    background: #121212;
+    border: 1px solid #d4a32b;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px #0009;
+    z-index: 1100;
+    overflow: hidden;
+}
+
+.account-menu {
+    width: 220px;
+    right: 0;
+}
+
+.account-menu a {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 15px;
+    color: #ffc338;
+    text-decoration: none;
+    text-align: center;
+}
+
+.account-menu a:hover,
+.search-result:hover {
+    background: #292113;
+}
+
+.search-results {
+    right: 0;
+    width: min(340px, 85vw);
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.search-result {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-bottom: 1px solid #333;
+    color: white;
+    cursor: pointer;
+}
+
+.search-result img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.search-result strong {
+    display: block;
+    color: #ffc338;
+    margin-top: 6px;
+}
+
+.account-menu[hidden],
+.search-results[hidden] {
+    display: none;
+}
+
+.search-empty {
+    padding: 20px;
+    color: #ffc338;
+    text-align: center;
+}
+
+#cartDrawer {
+    z-index: 2002;
+}
+
+#overlay {
+    z-index: 2001;
+}
+
+body > header.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.hero-text > .hero-buttons {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+.hero-buttons > a {
+    flex: 1 1 0;
+    max-width: 200px;
+    min-width: 0;
+}
+
+.tools > a, .tools > button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+}
+
+.tools {
+    gap: 12px;
+}
+
+.search-wrap {
+    position: relative;
+    min-width: 0;
+}
+
+.account-wrap {
+    position: relative;
+}
+
+.account-wrap > button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+}
+
+/* تنسيقات الشاشات المتجاوبة */
+@media (max-width:760px) {
+    body > header.header {
+        display: grid;
+        grid-template-columns: minmax(0,1fr) auto;
+        gap: 8px;
+        padding: 8px 12px;
+        min-height: 0;
+    }
+
+    .brand {
+        grid-column: 1;
+        gap: 8px;
+    }
+
+    .brand img {
+        width: 64px;
+        height: 52px;
+        object-fit: contain;
+    }
+
+    .brand strong {
+        font-size: 17px;
+    }
+
+    .brand small {
+        font-size: 12px;
+    }
+
+    .tools {
+        grid-column: 2;
+        grid-row: 1;
+        gap: 4px;
+    }
+
+    .tools > a, .tools > button, .account-wrap > button {
+        width: 34px;
+        height: 38px;
+    }
+
+    .tools img {
+        width: 30px;
+        height: 30px;
+    }
+
+    .search-wrap {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    header input {
+        height: 40px;
+    }
+
+    header nav {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        gap: 12px;
+        flex-wrap: nowrap;
+    }
+
+    header nav a {
+        padding: 4px 0;
+        font-size: 12px;
+    }
+
+    /* الكفر الرئيسي */
+    .hero {
+        display: flex;
+        flex-direction: column;
+    }
+
+    img.hero-image {
+        position: relative;
+        inset: auto;
+        order: -1;
+        width: 100%;
+        height: auto;
+        aspect-ratio: auto;
+        object-fit: contain;
+        z-index: 0;
+    }
+
+    .hero::before {
+        display: none;
+    }
+
+    .hero-text {
+        padding: 18px 12px 22px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+        margin-bottom: 8px;
+    }
+
+    .hero p {
+        margin-bottom: 14px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-buttons > a {
+        width: auto;
+        height: 44px;
+    }
+
+    html {
+        scroll-padding-top: 165px;
+    }
+
+    .product img {
+        height: auto;
+        aspect-ratio: 1;
+        object-fit: contain;
+    }
+
+    .category-card img,.categories img {
+        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+    }
+
+    .account-menu {
+        right: auto;
+        left: 0;
+    }
+}
+
+.header .search-wrap {
+    position: relative;
+    width: 240px;
+    flex-shrink: 0;
+}
+
+.header .search-wrap input {
+    width: 100%;
+}
+
+.header .search-results {
+    width: max(100%, 280px);
+    max-width: 90vw;
+    max-height: min(340px,45dvh);
+}
+
+.header .search-result {
+    width: 100%;
+    text-align: right;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #333;
+    padding: 8px 12px;
+}
+
+.header .search-result:hover {
+    background: #292113;
+}
+
+.header .tools > :is(a,button) {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+}
+
+.header .tools img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+.header #cartCount {
+    top: 0;
+    width: auto;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 3px;
+    font-size: 11px;
+}
+
+/* تنسيقات الشاشات المتجاوبة */
+@media (max-width:760px) {
+    body > header.header {
+        gap: 5px;
+        padding: 6px 10px;
+    }
+
+    .header .brand {
+        gap: 5px;
+    }
+
+    .header .brand img {
+        width: 54px;
+        height: 44px;
+    }
+
+    .header .brand strong {
+        font-size: 15px;
+    }
+
+    .header .brand small {
+        font-size: 11px;
+        line-height: 1.2;
+    }
+
+    .header .tools {
+        gap: 2px;
+    }
+
+    .header .tools > :is(a,button) {
+        width: 36px;
+        height: 40px;
+    }
+
+    .header .tools img {
+        width: 34px;
+        height: 34px;
+    }
+
+    .header .search-wrap {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    .header .search-wrap input {
+        height: 36px;
+        font-size: 14px;
+    }
+
+    .header .search-results {
+        width: 100%;
+        max-width: none;
+        top: calc(100% + 4px);
+    }
+
+    .header nav {
+        gap: 12px;
+    }
+
+    .header nav a {
+        padding: 2px 0;
+    }
+
+    .hero-text {
+        padding: 12px 10px 16px;
+    }
+
+    .hero h1 {
+        font-size: 21px;
+        line-height: 1.4;
+        margin-bottom: 6px;
+    }
+
+    .hero p {
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 10px;
+    }
+
+    .hero-buttons > a {
+        min-height: 38px;
+        height: 38px;
+        font-size: 13px;
+    }
+
+    html {
+        scroll-padding-top: 145px;
+    }
+}
+
+/* تنسيقات الشاشات المتجاوبة */
+@media (max-width:760px) {
+    body > header.header {
+        padding: 4px 10px;
+        gap: 4px;
+    }
+
+    .header .brand img {
+        height: 40px;
+    }
+
+    .header .tools > :is(a,button) {
+        width: 38px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        padding: 0;
+    }
+
+    .header .tools > :is(a,button) > img {
+        width: 34px;
+        height: 34px;
+        object-fit: contain;
+    }
+
+    .header #cartCount {
+        top: 0;
+        left: 75%;
+        min-width: 16px;
+        height: 16px;
+        font-size: 10px;
+    }
+
+    .header .search-wrap input {
+        height: 34px;
+        padding-top: 4px;
+        padding-bottom: 4px;
+    }
+
+    .header nav a {
+        line-height: 1.5;
+    }
+
+    #productsRow {
+        gap: 10px;
+        align-items: stretch;
+    }
+
+    #productsRow .product {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #productsRow .product > img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        object-fit: cover;
+    }
+
+    #productsRow .product-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 10px 8px;
+        gap: 6px;
+    }
+
+    #productsRow .product h3 {
+        font-size: 14px;
+        line-height: 1.5;
+        min-height: 3em;
+        margin: 0;
+    }
+
+    #productsRow .price {
+        font-size: 16px;
+        margin-top: auto;
+    }
+
+    #productsRow .actions {
+        display: grid;
+        grid-template-columns: minmax(0,1fr) 40px;
+        gap: 5px;
+    }
+
+    #productsRow .actions > button {
+        height: 40px;
+        min-height: 40px;
+        min-width: 0;
+        width: 100%;
+        padding: 0 3px;
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+    }
+
+    #productsRow .actions > .add-btn {
+        white-space: nowrap;
+        font-size: 12px;
+    }
+
+    #productsRow .actions > .favorite {
+        font-size: 23px;
+    }
+
+    html {
+        scroll-padding-top: 135px;
+    }
+}
+
+/* وضع البحث المباشر */
+body.search-mode > :is(.hero,.categories,.benefits,.about),
+body.search-mode > header nav,
+body.search-mode #categoryFilter {
+    display: none;
+}
+
+body.search-mode .catalog {
+    margin-top: 12px;
+}
+
+body.search-mode .catalog > h2 {
+    font-size: 20px;
+}
+
+body.search-mode #resultCount {
+    margin-bottom: 10px;
+}
+
+/* تنسيقات الشاشات المتجاوبة */
+@media (max-width:760px) {
+    body.search-mode .catalog > h2 {
+        font-size: 16px;
+    }
+
+    body.search-mode .catalog {
+        margin-top: 8px;
+    }
+}
+
+/* محاذاة الأيقونات */
+.header .tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header .tools > :is(a,button) {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+}
+
+.header .tools > :is(a,button) > img {
+    display: block;
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    transform-origin: center;
+}
+
+.header .tools > a > img {
+    transform: scale(.88) translateY(2px);
+}
+
+.header #showFavorites > img {
+    transform: scale(1.15);
+}
+
+.header #openCart > img {
+    transform: scale(1.25) translateY(-1px);
+}
+
+.header .header #cartCount {
+    top: 0;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+}
+
+/* تنسيقات الشاشات المتجاوبة */
+@media (max-width:760px) {
+    .header .tools {
+        gap: 5px;
+    }
+
+    .header .tools > :is(a,button) {
+        width: 40px;
+        height: 44px;
+    }
+
+    .header .tools > :is(a,button) > img {
+        width: 32px;
+        height: 32px;
+    }
+}
