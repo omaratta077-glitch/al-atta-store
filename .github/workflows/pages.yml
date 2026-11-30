@@ -21,6 +21,18 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - run: python -m pip install Pillow
+      - run: |
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          icons = {'account','cart','cart-outline','wishlist','menu','search','shipping','guarantee','returns','support'}
+          for p in Path('images').glob('*.png'):
+              im = Image.open(p).convert('RGBA')
+              limit = 256 if p.stem in icons else 480 if p.stem == 'logo' else 1600 if p.stem in {'hero','about'} else 900
+              im.thumbnail((limit,limit), Image.Resampling.LANCZOS)
+              im.save(p.with_suffix('.webp'), 'WEBP', quality=85, method=6)
+          PY
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
