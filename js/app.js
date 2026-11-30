@@ -60,7 +60,7 @@ function render(){
 
   $('productsRow').innerHTML=list.map(p=>`
     <article class="product">
-      <img loading="lazy" src="images/${p.image}" alt="${p.name}">
+      <img loading="lazy" src="images/${p.image.replace(/\.png$/, '.webp')}" onerror="this.onerror=null;this.src='images/${p.image}'" decoding="async" alt="${p.name}">
       <div class="product-info">
         <h3>${p.name}</h3>
         <div class="price">${money(p.price)}</div>
@@ -112,7 +112,7 @@ function renderCart(){
     total+=p.price*c.qty;
     return `
       <div class="cart-line">
-        <img src="images/${p.image}" alt="${p.name}">
+        <img src="images/${p.image.replace(/\.png$/, '.webp')}" onerror="this.onerror=null;this.src='images/${p.image}'" decoding="async" alt="${p.name}">
         <div>
           <h4>${p.name}</h4>
           <span class="price">${money(p.price*c.qty)}</span>
