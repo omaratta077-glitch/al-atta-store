@@ -48,6 +48,7 @@ function save(){
 
 function render(){
   const q=$('searchBox').value.trim().toLowerCase();
+  document.body.classList.toggle('search-mode', Boolean(q));
   const cat=$('categoryFilter').value;
   const list=products.filter(p=>
     (cat==='all'||p.category===cat)&&
@@ -140,7 +141,9 @@ function closeDrawer(){
 $('openCart').onclick=openDrawer;
 $('closeCart').onclick=closeDrawer;
 $('overlay').onclick=closeDrawer;
-$('searchBox').oninput=render;
+$('searchBox').oninput=()=>{onlyFavorites=false;$('categoryFilter').value='all';render();window.scrollTo({top:0,behavior:'instant'});};
+document.querySelector('.brand').addEventListener('click',()=>{$('searchBox').value='';onlyFavorites=false;$('categoryFilter').value='all';render();});
+document.querySelector('header nav a[href="#"]').addEventListener('click',()=>{$('searchBox').value='';onlyFavorites=false;$('categoryFilter').value='all';render();});
 $('categoryFilter').onchange=render;
 
 $('showFavorites').onclick=()=>{
@@ -165,21 +168,3 @@ document.querySelectorAll('[data-category]').forEach(btn=>{
 $('year').textContent=new Date().getFullYear();
 render();
 
-const searchInput=$('searchBox');
-const searchResults=$('searchResults');
-if(searchResults){
- const normalize=s=>s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/[\u064b-\u065f]/g,'');
- function hideSearch(){searchResults.hidden=true;searchInput.setAttribute('aria-expanded','false');}
- function showSearch(){
-  const q=normalize(searchInput.value.trim());
-  if(!q){hideSearch();return;}
-  const matches=products.filter(p=>normalize(p.name).includes(q));
-  searchResults.innerHTML=matches.map(p=>'<button type="button" class="search-result" data-product="'+p.id+'"><img src="images/'+p.image+'" alt=""><span>'+p.name+'<strong>'+money(p.price)+'</strong></span></button>').join('')||'<p class="search-empty">لا توجد منتجات مطابقة</p>';
-  searchResults.hidden=false;searchInput.setAttribute('aria-expanded','true');
- }
- searchInput.oninput=()=>{onlyFavorites=false;$('categoryFilter').value='all';render();showSearch();};
- searchInput.addEventListener('focus',showSearch);
- searchResults.addEventListener('click',e=>{const b=e.target.closest('[data-product]');if(!b)return;const p=products.find(x=>x.id===Number(b.dataset.product));if(!p)return;searchInput.value=p.name;render();hideSearch();$('products').scrollIntoView();});
- searchInput.addEventListener('keydown',e=>{if(e.key==='Escape')hideSearch();if(e.key==='Enter'){hideSearch();$('products').scrollIntoView();}});
- document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))hideSearch();});
-}
