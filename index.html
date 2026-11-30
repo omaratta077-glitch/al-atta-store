@@ -102,9 +102,10 @@
 <script src="js/app.js?v=14"></script>
 <script>
 (function(){
+function demoUsers(){let a=[];try{const v=JSON.parse(localStorage.getItem('atta_demo_users')||'[]');if(Array.isArray(v))a=v.filter(u=>u&&typeof u.email==='string');const old=JSON.parse(localStorage.getItem('atta_demo_user')||'null');if(old&&typeof old.email==='string'&&!a.some(u=>u.email.toLowerCase()===old.email.toLowerCase()))a.push(old);}catch(e){}return a;}
   function refreshGreeting(){
     let user=null;
-    try { const saved=JSON.parse(localStorage.getItem('atta_demo_user')||'null'); if(saved && localStorage.getItem('atta_demo_session')===saved.email) user=saved; } catch(e){}
+    try { const session=localStorage.getItem('atta_demo_session'); user=demoUsers().find(u=>session&&u.email.toLowerCase()===session.toLowerCase())||null; } catch(e){}
     document.getElementById('userGreeting').hidden=!user;
     document.getElementById('userWelcome').textContent=user?'مرحباً بك، '+(user.name||user.email):'';
     const primary=document.getElementById('heroPrimary'), secondary=document.getElementById('heroSecondary');
