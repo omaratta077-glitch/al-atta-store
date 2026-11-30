@@ -1472,4 +1472,4 @@ body.search-mode #resultCount { margin-bottom:10px; }
 .header #showFavorites > img { transform:scale(1.15); }
 .header #openCart > img { transform:scale(1.25) translateY(-1px); }
 .header #cartCount { top:0 !important; left:50% !important; right:auto !important; transform:translateX(-50%); }
-@media(max-width:760px){ .header .tools {gap:5px;} .header .tools > :is(a,button){width:40px;height:44px;} .header .tools > :is(a,button) > img {width:32px;height:32px;} }
+@media(max-width:760px){ .header .tools {gap:5px;} .header .tools > :is(a,button){width:40px;height:44px;} .header .tools > :is(a,button) > img {width:32px;height:32px;} 
